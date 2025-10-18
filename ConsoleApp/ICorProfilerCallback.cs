@@ -1,0 +1,77 @@
+using System;
+
+namespace ConsoleApp;
+
+[NativeObject]
+public unsafe interface ICorProfilerCallback : IUnknown
+{
+    HResult Initialize(IntPtr pICorProfilerInfoUnk);
+    HResult Shutdown();
+    HResult AppDomainCreationStarted(ulong appDomainId);
+    HResult AppDomainCreationFinished(ulong appDomainId, int hrStatus);
+    HResult AppDomainShutdownStarted(ulong appDomainId);
+    HResult AppDomainShutdownFinished(ulong appDomainId, int hrStatus);
+    HResult AssemblyLoadStarted(ulong assemblyId);
+    HResult AssemblyLoadFinished(ulong assemblyId, int hrStatus);
+    HResult AssemblyUnloadStarted(ulong assemblyId);
+    HResult AssemblyUnloadFinished(ulong assemblyId, int hrStatus);
+    HResult ModuleLoadStarted(ulong moduleId);
+    HResult ModuleLoadFinished(ulong moduleId, int hrStatus);
+    HResult ModuleUnloadStarted(ulong moduleId);
+    HResult ModuleUnloadFinished(ulong moduleId, int hrStatus);
+    HResult ModuleAttachedToAssembly(ulong moduleId, ulong assemblyId);
+    HResult ClassLoadStarted(ulong classId);
+    HResult ClassLoadFinished(ulong classId, int hrStatus);
+    HResult ClassUnloadStarted(ulong classId);
+    HResult ClassUnloadFinished(ulong classId, int hrStatus);
+    HResult FunctionUnloadStarted(ulong functionId);
+    HResult JITCompilationStarted(ulong functionId, int fIsSafeToBlock);
+    HResult JITCompilationFinished(ulong functionId, int hrStatus, int fIsSafeToBlock);
+    HResult JITCachedFunctionSearchStarted(ulong functionId, out int pbUseCachedFunction);
+    HResult JITCachedFunctionSearchFinished(ulong functionId, int result);
+    HResult JITFunctionPitched(ulong functionId);
+    HResult JITInlining(ulong callerId, ulong calleeId, out int pfShouldInline);
+    HResult ThreadCreated(ulong threadId);
+    HResult ThreadDestroyed(ulong threadId);
+    HResult ThreadAssignedToOSThread(ulong managedThreadId, uint osThreadId);
+    HResult RemotingClientInvocationStarted();
+    HResult RemotingClientSendingMessage(IntPtr pCookie, int fIsAsync);
+    HResult RemotingClientReceivingReply(IntPtr pCookie, int fIsAsync);
+    HResult RemotingClientInvocationFinished();
+    HResult RemotingServerReceivingMessage(IntPtr pCookie, int fIsAsync);
+    HResult RemotingServerInvocationStarted();
+    HResult RemotingServerInvocationReturned();
+    HResult RemotingServerSendingReply(IntPtr pCookie, int fIsAsync);
+    HResult UnmanagedToManagedTransition(ulong functionId, int reason);
+    HResult ManagedToUnmanagedTransition(ulong functionId, int reason);
+    HResult RuntimeSuspendStarted(int suspendReason);
+    HResult RuntimeSuspendFinished();
+    HResult RuntimeSuspendAborted();
+    HResult RuntimeResumeStarted();
+    HResult RuntimeResumeFinished();
+    HResult RuntimeThreadSuspended(ulong threadId);
+    HResult RuntimeThreadResumed(ulong threadId);
+    HResult MovedReferences(uint cMovedObjectIDRanges, IntPtr oldObjectIDRangeStart, IntPtr newObjectIDRangeStart, IntPtr cObjectIDRangeLength);
+    HResult ObjectAllocated(ulong objectId, ulong classId);
+    HResult ObjectsAllocatedByClass(uint cClassCount, IntPtr classIds, IntPtr cObjects);
+    HResult ObjectReferences(ulong objectId, ulong classId, uint cObjectRefs, IntPtr objectRefIds);
+    HResult RootReferences(uint cRootRefs, IntPtr rootRefIds);
+    HResult ExceptionThrown(ulong thrownObjectId);
+    HResult ExceptionSearchFunctionEnter(ulong functionId);
+    HResult ExceptionSearchFunctionLeave();
+    HResult ExceptionSearchFilterEnter(ulong functionId);
+    HResult ExceptionSearchFilterLeave();
+    HResult ExceptionSearchCatcherFound(ulong functionId);
+    HResult ExceptionOSHandlerEnter(uint unused);
+    HResult ExceptionOSHandlerLeave(uint unused);
+    HResult ExceptionUnwindFunctionEnter(ulong functionId);
+    HResult ExceptionUnwindFunctionLeave();
+    HResult ExceptionUnwindFinallyEnter(ulong functionId);
+    HResult ExceptionUnwindFinallyLeave();
+    HResult ExceptionCatcherEnter(ulong functionId, ulong objectId);
+    HResult ExceptionCatcherLeave();
+    HResult COMClassicVTableCreated(IntPtr classId, IntPtr guid, IntPtr vtable, uint cSlots);
+    HResult COMClassicVTableDestroyed(IntPtr classId, IntPtr guid, IntPtr vtable);
+    HResult ExceptionCLRCatcherFound();
+    HResult ExceptionCLRCatcherExecute();
+}
